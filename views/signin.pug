@@ -1,0 +1,19 @@
+extends layout
+
+block content
+  #banner.page-header
+    .row
+      .col-md-6.col-sm-12
+        h1= title
+  .row
+    .col-md-6.col-sm-12
+      form(action="/signin", method="post")
+        .form-group
+          label(for="email") Email address
+          input#email.form-control(type="email", name="email", placeholder="Enter email", required)
+        .form-group
+          label(for="password") Password
+          input#password.form-control(type="password", name="password", placeholder="Password", required)
+        button.btn.btn-primary(type="submit") Sign In
+        |  
+        a.btn.btn-link(href="/register") Register

@@ -1,0 +1,20 @@
+//- Shared HTML functions for Pug templates
+
+//- Mixin for creating star ratings
+mixin outputRating(rating)
+  - for (var i = 1; i <= 5; i++)
+    if rating >= i
+      span.glyphicon.glyphicon-star
+    else if rating > i - 1 && rating < i
+      span.glyphicon.glyphicon-star-empty
+    else
+      span.glyphicon.glyphicon-star-empty
+
+//- Helper function for formatting distances
+mixin formatDistance(distance)
+  if distance && distance > 1
+    | #{parseFloat(distance).toFixed(1)}km
+  else if distance
+    | #{parseInt(distance * 1000, 10)}m
+  else
+    | ?

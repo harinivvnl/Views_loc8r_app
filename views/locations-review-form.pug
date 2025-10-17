@@ -1,0 +1,27 @@
+extends layout
+
+block content
+  #banner.page-header
+    .row
+      .col-md-6.col-sm-12
+        h1 Review Location
+  .row
+    .col-md-6.col-sm-12
+      form(action="/location/review/new", method="post", role="form")
+        .form-group
+          label(for="name") Name
+          input#name.form-control(type="text", name="name", placeholder="Your name", required)
+        .form-group
+          label(for="rating") Rating
+          select#rating.form-control.input-sm(name="rating")
+            option 5
+            option 4
+            option 3
+            option 2
+            option 1
+        .form-group
+          label(for="review") Review
+          textarea#review.form-control(name="review", rows="5", placeholder="Write your review here", required)
+        button.btn.btn-primary.pull-right(type="submit") Submit review
+        |  
+        a.btn.btn-default(href="/") Cancel

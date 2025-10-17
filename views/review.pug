@@ -1,0 +1,12 @@
+extends layout
+
+block content
+  #banner.page-header
+    .row
+      .col-md-6.col-sm-12
+        h1= title
+  .row
+    .col-md-6.col-sm-12
+      p This is the review page.
+      p You can add reviews for locations you've visited.
+      a.btn.btn-primary(href="/location/review/new") Add a Review
